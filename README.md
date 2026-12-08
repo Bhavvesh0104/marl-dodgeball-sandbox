@@ -4,7 +4,7 @@ A browser-based 3v3 Unity WebGL simulation built to compare **BC+PPO** (Behaviou
 
 ## Live Demo
 - **GitHub Pages:** https://bhavvesh0104.github.io/marl-dodgeball-sandbox/
-- **itch.io:** https://bhavvesh.itch.io/dodgeball-marl
+- **itch.io:** https://marl-studio.itch.io/dodgeball-marl
 
 ## Features
 - **Selectable Frozen ONNX Policies:** Pit **Base BC+PPO**, **Final BC+PPO**, **Base PPO**, and **Final PPO** against each other on the Blue (`Blue 1–3`) and Green (`Green 1–3`) teams using local browser inference (Unity Sentis / ML-Agents on WebGL 2).
