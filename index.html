@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Multi-Agent Reinforcement Learning Dodgeball Sandbox</title>
+  <link rel="stylesheet" href="TemplateData/sandbox.css">
+</head>
+<body>
+  <main id="home" class="view">
+    <header><h1>Interactive Multi-Agent Reinforcement Learning <strong>Dodgeball Sandbox</strong></h1></header>
+    <form id="setup" class="card">
+      <h2>Match setup</h2>
+      <div class="grid">
+        <label class="blue"><span class="dot"></span>Blue Team Model<select id="blue" required></select></label>
+        <label class="green"><span class="dot"></span>Green Team Model<select id="green" required></select></label>
+        <label>Score Limit<input id="goal" type="number" min="1" max="25" value="5" required></label>
+        <label>Match Time (sec)<input id="time" type="number" min="15" max="300" value="90" required></label>
+      </div>
+      <div class="checks"><label><input id="weather" type="checkbox" checked>Wind &amp; Friction</label>
+        <label><input id="cover" type="checkbox" checked>Cover Boxes</label></div>
+      <button class="primary play" type="submit">Play</button>
+      <p id="issue" role="alert" hidden></p>
+    </form>
+    <footer>Made by Bhavvesh Sharma, Umang Jain, Kabir Kumar</footer>
+  </main>
+  <section id="active" class="view" hidden aria-label="Active match">
+    <div class="arena">
+      <div class="toolbar"><output id="telemetry" title="Unity rendered frames and JavaScript heap usage">Loading arena…</output>
+        <button id="exit" type="button">Exit to Home</button></div>
+      <div class="frame"><canvas id="canvas" width="960" height="540" tabindex="-1" aria-label="Live dodgeball arena"></canvas>
+        <div id="loading"><label for="progress">Loading arena</label><progress id="progress" max="1" value="0"></progress></div>
+      </div>
+    </div>
+  </section>
+  <main id="result" class="view" hidden>
+    <article class="card result">
+      <h2 id="winner" tabindex="-1"></h2>
+      <p id="score"><b class="blue"></b> v/s <b class="green"></b></p>
+      <div class="table-wrap"><table><thead><tr><th>Models</th><th>Score</th></tr></thead><tbody></tbody></table></div>
+      <p class="legend"><span class="blue"></span><span class="green"></span></p>
+      <p id="benchmark" title="Inference is the mean ML-Agents decision phase for all six agents. Memory is the end-of-match JS heap where available."></p>
+      <div class="actions"><button class="primary" id="rematch">Rematch</button><button id="back">Back to Home Page</button></div>
+    </article>
+  </main>
+  <script src="Build/WebGL_Build.loader.js"></script>
+  <script>
+    const unityConfig = {
+      dataUrl: "Build/WebGL_Build.data", frameworkUrl: "Build/WebGL_Build.framework.js",
+      codeUrl: "Build/WebGL_Build.wasm", streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany", productName: "Dodgeball",
+      productVersion: "0.1.0", devicePixelRatio: 1
+    };
+  </script>
+  <script src="TemplateData/sandbox.js"></script>
+</body>
+</html>

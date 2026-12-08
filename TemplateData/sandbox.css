@@ -1,0 +1,54 @@
+:root {
+  --blue:#1a5fb4; --green:#1c714d; --ink:#1e242b; --panel:rgb(90% 92% 95% / .88);
+  --p1:#8ecae6; --p2:#95d5b2; --court-blue:#4a6b82; --court-green:#466e60;
+  --line:#c2ccd2; --paper:#f2f4f5; color:var(--ink); background:var(--paper);
+  font: 16px/1.4 "Segoe UI",system-ui,sans-serif; color-scheme:light;
+}
+* {box-sizing:border-box}
+body {margin:0}
+[hidden] {display:none!important}
+.view {min-height:100vh;min-height:100svh;padding:clamp(12px,3vh,32px) 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,26px)}
+header,.card {width:min(100%,650px)}
+h1,h2,p {margin:0}
+h1 {text-align:center;font-weight:550;font-size:clamp(15px,2.2vw,21px);letter-spacing:-.025em}
+h1 strong {display:block;margin-top:2px;font-size:clamp(34px,5vw,56px);line-height:1.07;font-weight:730;letter-spacing:-.055em}
+.card {padding:clamp(18px,3.4vh,32px) clamp(18px,3vw,34px);background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 20px #1e242b0c}
+h2 {font-size:22px;letter-spacing:-.035em}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:19px 0}
+label {font-size:14px;font-weight:600}
+.dot {display:inline-block;width:9px;height:9px;background:currentColor;border-radius:50%;margin-right:7px}
+.blue {color:var(--blue)} .green {color:var(--green)}
+select,input[type=number],button {font:inherit;border:1px solid var(--line);border-radius:12px;background:#fbfcfd;color:var(--ink)}
+select,input[type=number] {display:block;width:100%;margin-top:6px;height:42px;padding:0 12px}
+.blue select {border-color:var(--p1)} .green select {border-color:var(--p2)}
+:focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+.checks,.actions,.legend {display:flex;gap:clamp(12px,3vw,28px)}
+.checks {flex-wrap:wrap;row-gap:6px}
+.checks label {display:flex;align-items:center;gap:8px;cursor:pointer}
+input[type=checkbox] {appearance:none;width:18px;height:18px;border-radius:5px;border:1px solid var(--line);margin:0;background:#fff;display:grid;place-content:center}
+input[type=checkbox]:checked {background:var(--green);border-color:var(--green)}
+input[type=checkbox]:checked::after {content:"";width:7px;height:4px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+button {font-weight:650;cursor:pointer;padding:9px 19px;min-height:38px}
+button:hover {filter:brightness(.96)} button:active {transform:translateY(1px)}
+.primary {background:var(--green);border-color:var(--green);color:white}
+.play {width:100%;margin-top:20px}
+footer,#benchmark {font-size:13px;color:#48535d;text-align:center}
+#issue {margin-top:8px;color:#903d32}
+.arena {width:min(100%,calc((100svh - 88px) * 16 / 9),1500px)}
+.toolbar {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#telemetry,.toolbar button {border:1px solid var(--line);border-radius:12px;font-size:13px;background:var(--panel);padding:7px 12px;font-variant-numeric:tabular-nums}
+.frame {position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #1e242b20}
+canvas {display:block;width:100%;height:100%}
+#loading {position:absolute;inset:0;background:var(--panel);display:grid;place-content:center;text-align:center;gap:8px}
+progress {appearance:none;width:180px;height:9px;border:none;border-radius:10px;overflow:hidden;background:#c6d1d5;color:var(--green)}
+progress::-webkit-progress-bar {background:#c6d1d5} progress::-webkit-progress-value {background:var(--green);border-radius:10px} progress::-moz-progress-bar {background:var(--green)}
+.result {text-align:center}
+#winner {font-size:clamp(28px,4.7vw,46px);line-height:1.15}
+#score {font-size:21px;margin:6px 0 16px}
+.table-wrap {border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table {border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}
+th,td {padding:6px 15px} th {background:#dce3e8} td {border-top:1px solid #dce3e8;background:#f6f8fa}
+th:last-child,td:last-child {text-align:right;font-weight:650}
+.legend,.actions {justify-content:center;flex-wrap:nowrap}.legend {margin:11px 0 5px;font-size:14px;font-weight:600}
+.actions {gap:10px;margin-top:15px}.actions button {flex:1}
+@media(max-width:460px){.grid{gap:12px}.view{padding-inline:10px}.card{padding-inline:14px}.actions button{padding-inline:8px}.legend{font-size:12px}}
